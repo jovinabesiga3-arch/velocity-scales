@@ -20,3 +20,14 @@
   for = "/script.js"
   [headers.values]
     Cache-Control = "public, max-age=86400"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[redirects]]
+  from = "/assets/aistudio/*"
+  to = "/public/assets/aistudio/:splat"
+  status = 200
+

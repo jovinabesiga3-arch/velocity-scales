@@ -86,7 +86,89 @@
     revealElements.forEach((el) => observer.observe(el));
   }
 
-  // 4. Netlify Contact Form Validation & AJAX Submission
+  // 4. Proof Filter Tabs & Screenshot Lightbox
+  const filterButtons = document.querySelectorAll("[data-proof-filter]");
+  const proofGroups = document.querySelectorAll("[data-proof-group]");
+
+  if (filterButtons.length > 0 && proofGroups.length > 0) {
+    filterButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const selected = button.getAttribute("data-proof-filter") || "all";
+
+        filterButtons.forEach((btn) => {
+          const isMatch = btn === button;
+          btn.classList.toggle("is-active", isMatch);
+          btn.setAttribute("aria-selected", String(isMatch));
+        });
+
+        proofGroups.forEach((group) => {
+          const groupName = group.getAttribute("data-proof-group");
+          group.hidden = selected !== "all" && groupName !== selected;
+        });
+      });
+    });
+  }
+
+  const lightbox = document.getElementById("proof-lightbox");
+  const lightboxImg = document.getElementById("lightbox-image");
+  const lightboxTitle = document.getElementById("lightbox-title");
+  const lightboxCaption = document.getElementById("lightbox-caption");
+  const lightboxCloseBtn = document.getElementById("lightbox-close-btn");
+  let lastFocusedTrigger = null;
+
+  if (
+    lightbox instanceof HTMLElement &&
+    lightboxImg instanceof HTMLImageElement &&
+    lightboxTitle instanceof HTMLElement &&
+    lightboxCaption instanceof HTMLElement
+  ) {
+    const closeLightbox = () => {
+      lightbox.hidden = true;
+      lightboxImg.src = "";
+      lightboxImg.alt = "";
+      document.body.style.overflow = "";
+      if (lastFocusedTrigger instanceof HTMLElement) {
+        lastFocusedTrigger.focus();
+      }
+      lastFocusedTrigger = null;
+    };
+
+    const openLightbox = (trigger) => {
+      const src = trigger.getAttribute("data-lightbox-src");
+      const title = trigger.getAttribute("data-lightbox-title") || "";
+      const caption = trigger.getAttribute("data-lightbox-caption") || "";
+      const thumbImg = trigger.querySelector("img");
+      if (!src) return;
+
+      lastFocusedTrigger = trigger;
+      lightboxImg.src = src;
+      lightboxImg.alt = thumbImg ? thumbImg.alt : title;
+      lightboxTitle.textContent = title;
+      lightboxCaption.textContent = caption;
+      lightbox.hidden = false;
+      document.body.style.overflow = "hidden";
+
+      if (lightboxCloseBtn instanceof HTMLElement) {
+        lightboxCloseBtn.focus();
+      }
+    };
+
+    document.querySelectorAll("[data-lightbox-src]").forEach((trigger) => {
+      trigger.addEventListener("click", () => openLightbox(trigger));
+    });
+
+    lightbox.querySelectorAll("[data-lightbox-close]").forEach((el) => {
+      el.addEventListener("click", closeLightbox);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !lightbox.hidden) {
+        closeLightbox();
+      }
+    });
+  }
+
+  // 5. Netlify Contact Form Validation & AJAX Submission
   const contactForm = document.getElementById("contact-form");
   const formFeedback = document.getElementById("form-feedback");
 
