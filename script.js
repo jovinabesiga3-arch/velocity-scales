@@ -273,9 +273,9 @@
         return {
           qualified: true,
           note: `Qualified (${revenue || "$1,000+ monthly revenue"})`,
-          title: "You Qualify for a Free Strategy Call",
+          title: "Application Received. We Will Call You Today",
           message:
-            "Thank you for applying. Select a date and time on our calendar below to confirm your 30 minute strategy call.",
+            "You qualify. Our team is reviewing your details now and will call you today on the number you shared, so keep your phone nearby. Lock in your 30 minute slot on the calendar below right now before today's spots fill up.",
         };
       }
 
