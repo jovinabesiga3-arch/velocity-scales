@@ -903,11 +903,19 @@ select {
   color: var(--accent-cyan);
 }
 
-.proof-quote {
+.proof-story-text {
   margin: 2px 0 0;
-  font-size: 15px;
-  line-height: 1.55;
+  font-size: 14.5px;
+  line-height: 1.58;
   color: var(--text-secondary);
+}
+
+.proof-quote {
+  margin: 6px 0 0;
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1.55;
+  color: #ffffff;
 }
 
 .proof-kpi-row {
@@ -959,6 +967,11 @@ select {
 .proof-media-btn--chat {
   background-color: #090f1d;
   height: 300px;
+}
+
+.proof-media-btn--dark-dash {
+  background-color: #0b1420;
+  height: 245px;
 }
 
 .proof-media-btn--table {
