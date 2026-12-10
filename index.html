@@ -161,13 +161,16 @@
                 <span>Get Your Free Strategy Call</span>
               </a>
 
-              <a href="#how-it-works" class="btn btn--secondary btn--lg">
-                <span>See How It Works</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <line x1="12" y1="5" x2="12" y2="19" />
-                  <polyline points="19 12 12 19 5 12" />
+              <button
+                type="button"
+                id="watch-vsl-btn"
+                class="btn btn--secondary btn--lg"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <polygon points="6 4 20 12 6 20 6 4" />
                 </svg>
-              </a>
+                <span>Watch 2-Min Breakdown</span>
+              </button>
             </div>
 
             <p class="hero-footnote">
@@ -175,47 +178,46 @@
             </p>
           </div>
 
-          <aside class="hero-panel" aria-label="Client acquisition flow overview">
+          <aside id="hero-vsl" class="hero-panel hero-vsl-panel" aria-label="Velocity Scales strategy video">
             <div class="hero-panel-header">
-              <h2 class="hero-panel-title">The Client Acquisition Engine</h2>
+              <h2 class="hero-panel-title">2-Minute Strategy Briefing</h2>
               <span class="hero-panel-meta">Meta + Google Ads</span>
             </div>
 
-            <ol class="funnel-list">
-              <li class="funnel-step">
-                <span class="funnel-step-num">01</span>
-                <div>
-                  <h3 class="funnel-step-name">Targeted Buyer Traffic</h3>
-                  <p class="funnel-step-desc">
-                    Your ads reach buyers in Uganda and abroad scrolling on Facebook and Instagram or actively searching with high intent on Google.
-                  </p>
-                </div>
-              </li>
+            <div class="vsl-frame">
+              <video
+                id="vsl-video"
+                class="vsl-video"
+                src="/assets/aistudio/velocity_scales_vsl_video_voiceover_4af18766.mp4"
+                playsinline
+                controls
+                preload="metadata"
+              >
+                Your browser does not support embedded video playback.
+              </video>
 
-              <li class="funnel-step">
-                <span class="funnel-step-num">02</span>
-                <div>
-                  <h3 class="funnel-step-name">Direct Offer Creatives</h3>
-                  <p class="funnel-step-desc">
-                    Clear offers and upfront positioning filter out window shoppers and attract ready buyers.
-                  </p>
-                </div>
-              </li>
-
-              <li class="funnel-step">
-                <span class="funnel-step-num">03</span>
-                <div>
-                  <h3 class="funnel-step-name">Instant Lead Conversion</h3>
-                  <p class="funnel-step-desc">
-                    Interested prospects land straight in your WhatsApp inbox or booking calendar ready to order, inquire, or book.
-                  </p>
-                </div>
-              </li>
-            </ol>
+              <button
+                type="button"
+                id="vsl-play-overlay"
+                class="vsl-overlay"
+                aria-label="Play 2-minute Velocity Scales strategy video with sound"
+              >
+                <span class="vsl-overlay-kicker">Watch Before Booking</span>
+                <span class="vsl-overlay-headline">
+                  Posting every day. Boosting posts. <strong>Still no customers?</strong>
+                </span>
+                <span class="vsl-play-circle" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+                    <polygon points="7 4 20 12 7 20 7 4" />
+                  </svg>
+                </span>
+                <span class="vsl-overlay-meta">Tap to Watch With Sound · 2:26</span>
+              </button>
+            </div>
 
             <div class="hero-panel-footer">
-              <span><strong>Zero ad spend markups.</strong> Every dollar goes straight to Meta and Google.</span>
-              <a href="#faq" class="hero-faq-link">Read FAQ</a>
+              <span><strong>Making $1,000+/mo?</strong> Qualify for a call today.</span>
+              <a href="#contact" class="hero-faq-link">Apply Below</a>
             </div>
           </aside>
         </div>

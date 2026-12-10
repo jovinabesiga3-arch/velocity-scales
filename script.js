@@ -4,6 +4,46 @@
   const root = document.documentElement;
   root.classList.add("js-enabled");
 
+  // 0. Hero VSL Video Player
+  const vslVideo = document.getElementById("vsl-video");
+  const vslOverlay = document.getElementById("vsl-play-overlay");
+  const watchVslBtn = document.getElementById("watch-vsl-btn");
+  const heroVslCard = document.getElementById("hero-vsl");
+
+  if (vslVideo instanceof HTMLVideoElement) {
+    const startVslPlayback = () => {
+      if (vslOverlay instanceof HTMLElement) {
+        vslOverlay.hidden = true;
+      }
+      vslVideo.muted = false;
+      const playPromise = vslVideo.play();
+      if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch(() => {
+          vslVideo.focus();
+        });
+      }
+    };
+
+    if (vslOverlay instanceof HTMLElement) {
+      vslOverlay.addEventListener("click", startVslPlayback);
+    }
+
+    if (watchVslBtn instanceof HTMLElement) {
+      watchVslBtn.addEventListener("click", () => {
+        if (heroVslCard instanceof HTMLElement) {
+          heroVslCard.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+        startVslPlayback();
+      });
+    }
+
+    vslVideo.addEventListener("play", () => {
+      if (vslOverlay instanceof HTMLElement) {
+        vslOverlay.hidden = true;
+      }
+    });
+  }
+
   // 1. Mobile Navigation Drawer
   const menuToggle = document.getElementById("menu-toggle");
   const mobileNav = document.getElementById("mobile-nav");
