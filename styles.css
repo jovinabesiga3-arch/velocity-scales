@@ -1197,8 +1197,60 @@ select {
 }
 
 /* ==========================================================================
-   About Us / Agency Profile
+   About Us / Founder & Agency Profile
    ========================================================================== */
+.founder-spotlight {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  align-items: center;
+  padding: 28px;
+  margin-bottom: 40px;
+}
+
+@media (min-width: 860px) {
+  .founder-spotlight {
+    grid-template-columns: 320px 1fr;
+    gap: 44px;
+    padding: 36px;
+  }
+}
+
+.founder-photo-wrap {
+  width: 100%;
+  max-width: 320px;
+  margin-inline: auto;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background-color: var(--bg-canvas);
+  border: 1px solid rgba(34, 211, 238, 0.28);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+}
+
+.founder-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.founder-bio {
+  display: flex;
+  flex-direction: column;
+}
+
+.founder-title {
+  margin-bottom: 18px;
+}
+
+.founder-closing {
+  margin: 4px 0 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--accent-cyan);
+}
+
 .about-grid {
   display: grid;
   grid-template-columns: 1fr;
